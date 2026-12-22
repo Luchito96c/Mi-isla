@@ -1,0 +1,971 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-si-bg-top: #2A2118;
+  --color-si-bg-bottom: #12100C;
+  --color-si-card: #2E2A22;
+  --color-si-accent: #F2D492;
+  --color-si-subtitle: #C9C2B5;
+  --color-si-icon-bg: #DDE2EE;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #12100C;
+    color: #FFFFFF;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Warm blurred wallpaper surface inside the 390x844 phone viewport */
+.si-wallpaper {
+  background:
+    radial-gradient(ellipse 95% 55% at 18% 8%, rgba(122, 86, 48, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 50% at 88% 22%, rgba(92, 68, 42, 0.28) 0%, transparent 58%),
+    radial-gradient(ellipse 90% 45% at 50% 82%, rgba(68, 52, 34, 0.25) 0%, transparent 65%),
+    linear-gradient(180deg, #2A2118 0%, #201A13 48%, #12100C 100%);
+}
+
+/* Ambient desktop studio backdrop framing the 390x844 phone */
+.si-stage {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(94, 71, 46, 0.28) 0%, transparent 58%),
+    linear-gradient(180deg, #16130F 0%, #0D0B08 100%);
+}
+
+/* Standard Smart Island card surface */
+.si-card {
+  background: rgba(46, 42, 34, 0.88);
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Custom hairline scrollbars inside the phone screen */
+.si-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.si-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.si-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+/* Custom range slider matching #F2D492 accent */
+input[type="range"].si-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].si-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #F2D492;
+  border: 2px solid #1C1812;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms ease;
+}
+
+input[type="range"].si-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].si-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #F2D492;
+  border: 2px solid #1C1812;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* 4-bar equalizer wave animation inside Dynamic Island */
+@keyframes si-wave {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.si-wave-bar {
+  transform-origin: center;
+  animation: si-wave 1.05s ease-in-out infinite;
+}
+
+/* Splash reveal animation */
+@keyframes si-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.si-splash-in {
+  animation: si-fade-up 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Bottom sheet slide-up */
+@keyframes si-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.si-sheet-in {
+  animation: si-sheet-up 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth grid accordion helper */
+.si-accordion-panel {
+  display: grid;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.si-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.si-accordion-panel[data-open="false"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.si-accordion-inner {
+  overflow: hidden;
+}
+
+/* Entrada suave desde arriba con rebote de la isla */
+@keyframes si-island-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.76);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.si-island-enter {
+  animation: si-island-enter 380ms cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+/* Salida suave achicándose hacia la cápsula */
+@keyframes si-island-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.74);
+  }
+}
+
+.si-island-exit {
+  animation: si-island-exit 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* Latido suave de carátula de música */
+@keyframes si-cover-beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+.si-cover-beat {
+  animation: si-cover-beat 1.5s ease-in-out infinite;
+}
+
+/* Ondas verdes de llamada entrante */
+@keyframes si-call-ripple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.68;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.si-call-ripple {
+  animation: si-call-ripple 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Rayas animadas de barra de descarga / subida */
+@keyframes si-stripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+.si-progress-stripes {
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.28) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 28px 28px;
+  animation: si-stripes 0.9s linear infinite;
+}
+
+/* Flecha de descarga subiendo y bajando */
+@keyframes si-arrow-bob {
+  0%, 100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.si-arrow-bob {
+  animation: si-arrow-bob 1.1s ease-in-out infinite;
+}
+
+/* Parpadeo de rayo amarillo y punto rojo de grabación */
+@keyframes si-blink-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+.si-blink {
+  animation: si-blink-soft 1.05s ease-in-out infinite;
+}
+
+/* Ondas circulares de conectividad (Wi-Fi / Bluetooth / VPN) */
+@keyframes si-conn-wave {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.si-conn-wave {
+  animation: si-conn-wave 1.8s ease-out infinite;
+}
+
+/* Fade de texto "Conectado" */
+@keyframes si-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.si-fade-in {
+  animation: si-fade-in 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Rotación suave de disco de vinilo: 360° en 6 segundos */
+@keyframes si-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.si-vinyl-spin {
+  animation: si-vinyl-spin 6s linear infinite;
+}
+
+/* Fade al cambiar de canción */
+@keyframes si-cover-fade {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.si-cover-fade {
+  animation: si-cover-fade 360ms ease-out forwards;
+}
+
+/* Llenado suave de batería */
+@keyframes si-battery-shimmer {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.22);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.si-battery-fill {
+  animation: si-battery-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Respiración verde suave de fondo mientras carga */
+@keyframes si-green-breathe {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.si-green-breathe {
+  animation: si-green-breathe 2.8s ease-in-out infinite;
+}
+
+/* Brillo que corre de izquierda a derecha sobre la barra de batería */
+@keyframes si-shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.si-shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: si-shimmer-sweep 1.5s ease-in-out infinite;
+}
+
+/* Confetti chiquito de rayos amarillos al llegar a 100% */
+@keyframes si-bolt-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -38px)) scale(1.1) rotate(var(--rot, 25deg));
+  }
+}
+
+.si-bolt-confetti {
+  animation: si-bolt-confetti 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Desaparición con fade del rayo al desconectar cargador */
+@keyframes si-bolt-fadeout {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+.si-bolt-fadeout {
+  animation: si-bolt-fadeout 1.4s ease-out forwards;
+}
+
+/* Entrada y desaparición del círculo con logos */
+@keyframes si-circle-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.si-circle-enter {
+  animation: si-circle-enter 280ms cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+@keyframes si-circle-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+}
+
+.si-circle-exit {
+  animation: si-circle-exit 240ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* Feedback táctil al mantener presionada la cápsula de música */
+.si-capsule-holding {
+  filter: brightness(1.08);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+/* Animación de check "Enviado ✓" al responder WhatsApp desde la isla */
+@keyframes si-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.si-check-pop {
+  animation: si-check-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Flash verde en la isla al conectar cargador rápido 67W */
+@keyframes si-island-green-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(87, 223, 142, 0.95), 0 0 28px rgba(87, 223, 142, 0.85);
+    background-color: #133B24;
+  }
+  40% {
+    box-shadow: 0 0 0 3px rgba(87, 223, 142, 0.55), 0 0 22px rgba(87, 223, 142, 0.55);
+    background-color: #0E2B1B;
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(87, 223, 142, 0.45), 0 12px 26px rgba(0, 0, 0, 0.68);
+    background-color: #07190F;
+  }
+}
+
+.si-island-green-flash {
+  animation: si-island-green-flash 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Flash verde inicial dentro de la ventana de carga rápida */
+@keyframes si-green-flash-panel {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.si-green-flash-panel {
+  animation: si-green-flash-panel 900ms ease-out forwards;
+}
+
+/* Pulso luminoso del rayo grande de carga rápida */
+@keyframes si-bolt-glow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(87, 223, 142, 0.75));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 16px rgba(242, 212, 146, 0.95));
+  }
+}
+
+.si-bolt-glow {
+  animation: si-bolt-glow 1.1s ease-in-out infinite;
+}
+
+/* Vibración suave horizontal interna para alerta de batería baja (15%) sin mover el centrado fixed */
+@keyframes si-low-vibrate {
+  0%, 72%, 100% {
+    transform: translateX(0);
+  }
+  76% {
+    transform: translateX(-2.5px);
+  }
+  80% {
+    transform: translateX(2.5px);
+  }
+  84% {
+    transform: translateX(-2px);
+  }
+  88% {
+    transform: translateX(2px);
+  }
+  92% {
+    transform: translateX(-1px);
+  }
+  96% {
+    transform: translateX(1px);
+  }
+}
+
+.si-low-vibrate {
+  animation: si-low-vibrate 2.4s ease-in-out infinite;
+}
+
+/* Pulso de borde rojo para batería baja 15% */
+@keyframes si-red-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1.5px rgba(239, 68, 68, 0.78), 0 0 18px rgba(239, 68, 68, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 0 2.5px rgba(255, 82, 82, 0.98), 0 0 26px rgba(239, 68, 68, 0.72);
+  }
+}
+
+.si-red-pulse {
+  animation: si-red-pulse 1.3s ease-in-out infinite;
+}
+
+/* Pulso cálido para alerta "¡Tiempo!" cuando termina el temporizador */
+@keyframes si-timer-done-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1.5px rgba(242, 212, 146, 0.85), 0 0 18px rgba(242, 212, 146, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 0 2.5px rgba(255, 168, 76, 1), 0 0 28px rgba(255, 138, 61, 0.75);
+  }
+}
+
+.si-timer-done-pulse {
+  animation: si-timer-done-pulse 1s ease-in-out infinite;
+}
+
+/* Destello de flash al encender o apagar la linterna */
+@keyframes si-torch-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.si-torch-flash {
+  animation: si-torch-flash 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Curva suave tipo sonrisa al desbloquear con huella o cara */
+@keyframes si-island-smile {
+  0% {
+    transform: translateY(-2px) scaleY(0.92);
+  }
+  45% {
+    transform: translateY(2px) scaleY(1.06);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.si-island-smile {
+  animation: si-island-smile 460ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Vibración firme y corta (1s) cuando falla el desbloqueo */
+@keyframes si-unlock-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-5px);
+  }
+  30% {
+    transform: translateX(5px);
+  }
+  45% {
+    transform: translateX(-4px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+  90% {
+    transform: translateX(2px);
+  }
+}
+
+.si-unlock-shake {
+  animation: si-unlock-shake 560ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Progreso visual al mantener presionada la cápsula 1 segundo para voz */
+@keyframes si-hold-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.si-hold-progress {
+  transform-origin: left center;
+  animation: si-hold-progress 1000ms linear forwards;
+}
+
+/* Ondas de voz animadas en el asistente de voz */
+@keyframes si-voice-wave {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.si-voice-wave {
+  transform-origin: center;
+  animation: si-voice-wave 780ms ease-in-out infinite;
+}
+
+/* Pulso luminoso del orbe/micrófono escuchando */
+@keyframes si-voice-orb {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(138, 198, 255, 0.55), 0 0 18px rgba(242, 212, 146, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(138, 198, 255, 0), 0 0 26px rgba(168, 208, 248, 0.55);
+  }
+}
+
+.si-voice-orb {
+  animation: si-voice-orb 1.45s ease-out infinite;
+}
+
+/* Gradiente vivo para la cabecera del asistente expandido */
+@keyframes si-voice-glow {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.si-voice-glow {
+  animation: si-voice-glow 2.1s ease-in-out infinite;
+}
+
+/* 1. Pop-in / Pop-out suave para TODOS los logos dentro de la ventana */
+@keyframes si-logo-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.32);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.si-logo-pop-in {
+  animation: si-logo-pop-in 380ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes si-logo-pop-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+.si-logo-pop-out {
+  animation: si-logo-pop-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* 2. Linterna: rayos amarillos suaves y destello flash al encender */
+@keyframes si-torch-ray-pulse {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.si-torch-ray-pulse {
+  transform-origin: center;
+  animation: si-torch-ray-pulse 1.35s ease-in-out infinite;
+}
+
+@keyframes si-torch-flash-burst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+.si-torch-flash-burst {
+  animation: si-torch-flash-burst 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Clima: Sol girando lento, rayos respirando, nube flotando, lluvia cayendo */
+@keyframes si-sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.si-sun-spin {
+  transform-origin: 24px 24px;
+  animation: si-sun-spin 12s linear infinite;
+}
+
+@keyframes si-sun-ray-bob {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.72;
+  }
+}
+
+.si-sun-ray-bob {
+  transform-origin: 24px 24px;
+  animation: si-sun-ray-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes si-cloud-drift {
+  0%, 100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.si-cloud-drift {
+  animation: si-cloud-drift 4s ease-in-out infinite;
+}
+
+@keyframes si-rain-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  25% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+}
+
+.si-rain-drop {
+  animation: si-rain-drop 1.05s linear infinite;
+}
+
+/* 4. Temporizador: arena cayendo en reloj de arena + rebote al finalizar */
+@keyframes si-timer-sand-stream {
+  0% {
+    stroke-dashoffset: 12;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.si-timer-sand-stream {
+  stroke-dasharray: 2 2;
+  animation: si-timer-sand-stream 0.55s linear infinite;
+}
+
+@keyframes si-timer-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-6px) scale(1.08);
+  }
+  55% {
+    transform: translateY(1px) scale(0.96);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+
+.si-timer-bounce {
+  animation: si-timer-bounce 0.85s ease-in-out infinite;
+}
+
+/* 5. Cronómetro: aguja girando sin parar */
+@keyframes si-stopwatch-hand {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.si-stopwatch-hand {
+  transform-origin: 24px 26px;
+  animation: si-stopwatch-hand 2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-wave-bar,
+  .si-splash-in,
+  .si-sheet-in,
+  .si-island-enter,
+  .si-island-exit,
+  .si-cover-beat,
+  .si-call-ripple,
+  .si-progress-stripes,
+  .si-arrow-bob,
+  .si-blink,
+  .si-conn-wave,
+  .si-fade-in,
+  .si-vinyl-spin,
+  .si-cover-fade,
+  .si-battery-fill,
+  .si-green-breathe,
+  .si-bolt-confetti,
+  .si-bolt-fadeout,
+  .si-circle-enter,
+  .si-circle-exit,
+  .si-check-pop,
+  .si-island-green-flash,
+  .si-green-flash-panel,
+  .si-bolt-glow,
+  .si-low-vibrate,
+  .si-red-pulse,
+  .si-timer-done-pulse,
+  .si-torch-flash,
+  .si-island-smile,
+  .si-unlock-shake,
+  .si-hold-progress,
+  .si-voice-wave,
+  .si-voice-orb,
+  .si-voice-glow,
+  .si-logo-pop-in,
+  .si-logo-pop-out,
+  .si-torch-ray-pulse,
+  .si-torch-flash-burst,
+  .si-sun-spin,
+  .si-sun-ray-bob,
+  .si-cloud-drift,
+  .si-rain-drop,
+  .si-timer-sand-stream,
+  .si-timer-bounce,
+  .si-stopwatch-hand {
+    animation: none;
+  }
+  .si-shimmer-sweep::after {
+    animation: none;
+  }
+  .si-accordion-panel {
+    transition: none;
+  }
+}

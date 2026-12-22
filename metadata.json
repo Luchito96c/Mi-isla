@@ -1,0 +1,6 @@
+{
+  "name": "DynamicNotch Studio",
+  "description": "Simulador interactivo y generador de código completo en Kotlin + Jetpack Compose para crear la app DynamicNotch en Android 13+ y HyperOS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
