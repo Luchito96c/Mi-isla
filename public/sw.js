@@ -1,8 +1,9 @@
-const CACHE_NAME = 'mi-isla-cache-v1';
+const CACHE_NAME = 'mi-isla-cache-v2';
 
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
+  '/manifest.json',
   '/manifest.webmanifest',
   '/icon-192.png',
   '/icon-512.png',
