@@ -11,8 +11,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npm run build
+      - run: npm install --legacy-peer-deps
+      - run: npm run build     
       - run: npm install @capacitor/core @capacitor/cli @capacitor/android
       - run: npx cap init "Mi Isla" com.luchito.miisla --web-dir=dist
       - run: npx cap add android
